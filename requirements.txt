@@ -1,0 +1,7 @@
+﻿fastapi==0.116.1
+uvicorn[standard]
+python-dotenv==1.0.1
+pydantic==2.12.3
+langchain==1.2.10 
+langchain-google-genai==2.0.5
+langchain-core==1.2.18
