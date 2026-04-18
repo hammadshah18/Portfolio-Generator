@@ -13,7 +13,19 @@ from langchain_core.prompts import PromptTemplate
 load_dotenv()
 
 app = FastAPI()
+# ============== Cors configuration by (Aitzaz)   ================
+from fastapi.middleware.cors import CORSMiddleware
 
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[
+        "http://localhost:3000",
+        "https://cerevo-ai.vercel.app",
+    ],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 # ================= LLM =================
 llm = ChatGoogleGenerativeAI(model="gemini-2.5-flash",api_key=os.getenv("GOOGLE_API_KEY"))
 
